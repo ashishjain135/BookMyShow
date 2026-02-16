@@ -12,6 +12,6 @@ connectDB(); // Connect to database
 app.use(express.json());
 app.use('/api/users', userRouter);
 
-app.listen(5000, () => {
-    console.log('Server is Running 5000');
+app.listen(8082, () => {
+    console.log('Server is Running 8082');
 });
