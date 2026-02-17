@@ -12,7 +12,9 @@ function Login() {
       const response = await LoginUser(values);
       if(response.success){
         message.success(response.success);
+        localStorage.setItem("token", response.data);
         navigate('/');
+        alert("Login Successful");
       }else{
         message.error(response.error);
       }
