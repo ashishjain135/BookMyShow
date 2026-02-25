@@ -64,7 +64,21 @@ res.send({
 }
 };
 
+//handler for get current user
+const getCurrentUser = async(req, res) => {
+    const user = await User.findById(req.body.userId).select("-password");
+    //accept all other think except password
+    res.send({
+        success: true, 
+        message: "you are authorized to the protected route",
+        data: user,
+
+    });
+};
+
+
 module.exports = {
     registerUser, 
     loginUser,
+    getCurrentUser,
 };

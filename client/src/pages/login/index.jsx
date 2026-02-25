@@ -2,6 +2,7 @@ import React from "react";
 import { Button, Form, Input,message } from "antd";
 import { Link, useNavigate } from "react-router-dom";
 import {LoginUser} from "../../api/users";
+import { useEffect } from "react";
 
 
 function Login() {
@@ -22,7 +23,11 @@ function Login() {
       console.log(err);
     }
   }
-
+  useEffect(() =>{
+    if(localStorage.getItem("token")){
+      navigate('/');
+    }
+  })
   return (
     <>
       <main className="App-header">
